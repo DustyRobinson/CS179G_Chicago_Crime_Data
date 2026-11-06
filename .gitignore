@@ -1,0 +1,6 @@
+# Ignore massive datasets
+*.csv
+
+# Jupyter & Python cache
+.ipynb_checkpoints/
+__pycache__/
