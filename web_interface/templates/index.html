@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chicago Crime Data Explorer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-chart-bar"></i> Analyzing 25 Years of Chicago Crime</h1>
+            <p class="subtitle">CS 179G — Senior Design Project in Database Systems</p>
+        </div>
+
+        <div class="description-box">
+            <h2>25 Years of Chicago Crime. What Does the Data Really Tell Us?</h2>
+            <p>
+                More than 8.6 million crime records. 77 community areas. 25 years of history. Behind those numbers is a city that has e
+                xperienced major changes in public safety, policing and neighborhood conditions. But the story is not the same everywhere.
+                 Some crimes are almost always accompanied by an arrest, while others rarely lead to one. Some neighborhoods experience far
+                  higher concentrations of violence, fueling headlines and labels like "Chiraq," while commercial areas face a very different 
+                  pattern of crime. Major events like the Laquan McDonald footage release, the COVID-19 pandemic and cannabis legalization also 
+                  raise important questions about how crime and policing have changed over time.
+            </p>
+            <p style="margin-top: 12px;">
+                This interactive database explorer gives you the opportunity to dig into those questions yourself. Explore crime patterns by year,
+                 neighborhood, location and offense type. Compare arrest rates, examine the effects of major events and see how Chicago's crime patterns 
+                 have changed across more than two decades. Go beyond the headlines and explore what the data actually shows.
+            </p>
+        </div>
+
+        <div class="button-container">
+            <a href="{{ url_for('categories') }}" class="btn">
+                <i class="fas fa-folder-open"></i> Enter Categories
+            </a>
+        </div>
+    </div>
+</body>
+</html>

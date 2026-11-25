@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Categories — Chicago Crime</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-folder-open"></i> Analysis Categories</h1>
+            <p class="subtitle">Select a research category to explore its questions and findings</p>
+        </div>
+
+        <div class="description-box">
+            <h2>What You Can Explore</h2>
+            <p>
+                Explore more than 8.6 million Chicago crime records spanning 25 years and 77 community areas. These research categories 
+                examine how crime patterns have changed over time, how they differ across neighborhoods, and how major events have coincided 
+                with changes in crime and policing. Select a category below to explore the questions, data, and findings behind each analysis.
+            </p>
+
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-number">8.6M+</span>
+                    <span class="stat-label">Crime records (2001–present)</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">77</span>
+                    <span class="stat-label">Community areas</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">25</span>
+                    <span class="stat-label">Years of data</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="button-container">
+            {% for cat_id, cat in categories.items() %}
+                <a href="{{ url_for('category_questions', category_id=cat_id) }}" class="btn menu-btn category-card-btn">
+                    <div class="cat-btn-header">
+                        <i class="fas {{ cat.icon }}"></i>
+                        <span>{{ cat.title }}</span>
+                    </div>
+                    <span class="cat-btn-desc">{{ cat.description }}</span>
+                </a>
+            {% endfor %}
+        </div>
+
+        <div class="nav-footer">
+            <a href="{{ url_for('home') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+        </div>
+    </div>
+</body>
+</html>

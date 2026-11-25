@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ question.number }}: {{ question.title }} — Chicago Crime</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <nav class="breadcrumb">
+            <a href="{{ url_for('home') }}">Home</a>
+            <span>/</span>
+            <a href="{{ url_for('categories') }}">Analysis Categories</a>
+            <span>/</span>
+            <a href="{{ url_for('category_questions', category_id=category_id) }}">{{ category.title }}</a>
+            <span>/</span>
+            <span class="current">{{ question.number }}</span>
+        </nav>
+
+        <div class="header">
+            <span class="question-num-pill">{{ question.number }}</span>
+            <h1 style="margin-top: 6px;">{{ question.title }}</h1>
+            <p class="subtitle category-intro">{{ question.summary }}</p>
+            <div class="research-card-tags" style="justify-content: center; margin-top: 12px;">
+                {% for tag in question.tags %}
+                    <span class="topic-tag">{{ tag }}</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="description-box">
+            <h2><i class="fas fa-lightbulb"></i> Key Finding</h2>
+            <p>{{ question.headline }}</p>
+        </div>
+
+        {% if not table_results %}
+            <div class="empty-state-box">
+                <i class="fas fa-database"></i>
+                <h3>No MySQL Tables Linked Yet</h3>
+                <p>Add the summary table names for <strong>{{ question.number }}</strong> in <code>data_config.py</code> once they are loaded into <code>chicago_crime_db</code>.</p>
+            </div>
+        {% else %}
+            {% for item in table_results %}
+                <div class="result-section">
+                    <div class="result-section-header">
+                        <h3><i class="fas fa-table"></i> <code>{{ item.table_name }}</code></h3>
+                        {% if not item.error %}
+                            <span class="row-count-badge">{{ item.rows|length }} rows</span>
+                        {% endif %}
+                    </div>
+
+                    {% if item.error %}
+                        <div class="error-banner">
+                            <i class="fas fa-exclamation-triangle"></i> {{ item.error }}
+                        </div>
+                    {% elif item.rows|length == 0 %}
+                        <div class="empty-state-box">
+                            <p>Table <code>{{ item.table_name }}</code> exists in MySQL, but currently contains 0 rows.</p>
+                        </div>
+                    {% else %}
+                        <!-- Interactive Chart.js Canvas -->
+                        <div class="chart-wrapper">
+                            <canvas id="chart-{{ loop.index0 }}"></canvas>
+                        </div>
+
+                        <!-- Responsive SQL Data Table -->
+                        <div class="table-scroll">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        {% for col in item.columns %}
+                                            <th>{{ col }}</th>
+                                        {% endfor %}
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for row in item.rows %}
+                                        <tr>
+                                            {% for cell in row %}
+                                                <td>{{ cell if cell is not none else 'NULL' }}</td>
+                                            {% endfor %}
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="description-box" style="margin-top: 28px;">
+            <h2><i class="fas fa-file-alt"></i> Analytical Interpretation</h2>
+            <p>{{ question.analysis }}</p>
+        </div>
+
+        <div class="nav-footer" style="gap: 14px;">
+            <a href="{{ url_for('category_questions', category_id=category_id) }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to {{ category.title }}
+            </a>
+            <a href="{{ url_for('categories') }}" class="btn">
+                <i class="fas fa-folder-open"></i> All Categories
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const tableData = {{ table_results | tojson }};
+        const palette = [
+            "rgba(0, 121, 107, 0.85)",
+            "rgba(38, 166, 154, 0.85)",
+            "rgba(255, 143, 0, 0.85)",
+            "rgba(69, 90, 100, 0.85)",
+            "rgba(216, 67, 21, 0.85)"
+        ];
+
+        tableData.forEach((item, idx) => {
+            if (item.error || !item.rows || item.rows.length === 0 || item.columns.length < 2) {
+                return;
+            }
+
+            const canvas = document.getElementById(`chart-${idx}`);
+            if (!canvas) return;
+
+            // Limit chart labels to first 25 rows so dense tables remain readable
+            const displayRows = item.rows.slice(0, 25);
+            const labels = displayRows.map(r => String(r[0]));
+
+            // Find all numeric columns after column 0
+            const datasets = [];
+            for (let colIdx = 1; colIdx < item.columns.length; colIdx++) {
+                const isNumeric = displayRows.some(r => typeof r[colIdx] === "number");
+                if (isNumeric) {
+                    const color = palette[datasets.length % palette.length];
+                    datasets.push({
+                        label: item.columns[colIdx],
+                        data: displayRows.map(r => (typeof r[colIdx] === "number" ? r[colIdx] : 0)),
+                        backgroundColor: color,
+                        borderColor: color.replace("0.85", "1"),
+                        borderWidth: 1.5,
+                        tension: 0.25
+                    });
+                }
+            }
+
+            if (datasets.length === 0) return;
+
+            // Use a line chart if the x-axis looks like years/months, otherwise bar chart
+            const firstColName = item.columns[0].toLowerCase();
+            const isTimeSeries = firstColName.includes("year") || firstColName.includes("month") || firstColName.includes("date");
+
+            new Chart(canvas, {
+                type: isTimeSeries ? "line" : "bar",
+                data: { labels, datasets },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: datasets.length > 1 },
+                        title: {
+                            display: true,
+                            text: item.table_name + (item.rows.length > 25 ? " (Top 25 Rows)" : ""),
+                            color: "#004d40",
+                            font: { size: 14, weight: "600" }
+                        }
+                    },
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
