@@ -24,7 +24,12 @@ CATEGORIES = {
                 "summary": "Examine where homicides are concentrated across Chicago and how the geographic distribution of these incidents contributes to the city's public reputation.",
                 "tags": ["Homicides", "Geographic Concentration", "Community Areas"],
                 "headline": "Enter headline for Question 7 tables here",
-                "tables": ["q7_homicides_by_area", "q8_homicides_by_year"],
+                "tables": [
+                        "q7_homicides_by_area",
+                        "q8_homicides_by_year",
+                        "q8_top_10_communities_2001_2013",
+                        "q8_original_top_10_homicides_2014_2026",
+                    ],
                 "analysis": "Enter condensed analysis for Question 7 here"
             }
         ]
@@ -144,7 +149,13 @@ CATEGORIES = {
                 "summary": "Track how missing ward, community area, and block-level fields are distributed across records and historical reporting years.",
                 "tags": ["Data Completeness", "Administrative Fields", "Audit"],
                 "headline": "Enter headline for Question 10 tables here",
-                "tables": ["q10_blocks_missing_ward_or_community", "q10_blocks_with_ward_and_community"],
+                "tables": [
+                    "q10_blocks_missing_ward_or_community",
+                    "q10_blocks_with_ward_and_community",
+                    "q10_unknown_terminal_blocks",
+                    "q10_blocks_with_xy",
+                    "q10_block_locations",
+                    ],
                 "analysis": "Enter condensed analysis for Question 10 here"
             },
             {
