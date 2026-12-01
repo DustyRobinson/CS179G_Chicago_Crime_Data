@@ -26,9 +26,9 @@ CATEGORIES = {
                 "headline": "Enter headline for Question 7 tables here",
                 "tables": [
                         "q7_homicides_by_area",
-                        "q8_homicides_by_year",
-                        "q8_top_10_communities_2001_2013",
-                        "q8_original_top_10_homicides_2014_2026",
+                        "q7_homicides_by_year",
+                        "q7_top_10_communities_2001_2013",
+                        "q7_original_top_10_homicides_2014_2026",
                     ],
                 "analysis": "Enter condensed analysis for Question 7 here"
             }
@@ -119,7 +119,9 @@ CATEGORIES = {
                 "summary": "Identify which offenses occur most frequently across CTA platforms, trains, and buses compared to citywide street-level patterns.",
                 "tags": ["CTA Transit", "Location Types", "Offense Breakdown"],
                 "headline": "Enter headline for Question 8 tables here",
-                "tables": [],
+                "tables": ["q8_homicides_by_year",
+                           "q8_top_10_communities_2001_2013",
+                           "q8_original_top_10_homicides_2014_2026"],
                 "analysis": "Enter condensed analysis for Question 8 here"
             },
             {
@@ -148,7 +150,9 @@ CATEGORIES = {
                 "label": "Question 10: Overall Trends in Missing Administrative & Block Data",
                 "summary": "Track how missing ward, community area, and block-level fields are distributed across records and historical reporting years.",
                 "tags": ["Data Completeness", "Administrative Fields", "Audit"],
-                "headline": "Enter headline for Question 10 tables here",
+                "headline": "Over 85.0% of all incomplete incident reports have missing Ward or Community Area information, despite having partially-redacted Block data. \
+                    Additionally, around 86.0% of incomplete incident reports have both partially-redacted Block information AND specific Geolocational data (X/Y Coordinates or Latitude/Longitude)—defeating the purpose of obscuring Block data. \
+                    Together, our findings suggest that the overwhelming redaction of Ward and Community Area information is NOT for preserving privacy.",
                 "tables": [
                     "q10_blocks_missing_ward_or_community",
                     "q10_blocks_with_ward_and_community",
@@ -156,7 +160,8 @@ CATEGORIES = {
                     "q10_blocks_with_xy",
                     "q10_block_locations",
                     ],
-                "analysis": "Enter condensed analysis for Question 10 here"
+                "analysis": "This is unlike the entries that DON’T have missing Ward or Community Area Data—in which a ward/Community Area simply doesn’t exist (in the case of 0000X N/S/E/W Unknown Ave), or the Block is completely contained within one ward (in the case of 033XX W Fillmore St). \n\n \
+                    Around 86.0% of entries have both partially-redacted Block information AND X/Y Coordinates or Latitude/Longitude Locations. While accurate only to the block that the incident occurred on, providing exact Geolocational information defeats the purpose of not providing exact Block information—as one can use the Latitude/Longitude to guess the correct final digits of the incident’s Block"
             },
             {
                 "id": "q11",
@@ -165,7 +170,7 @@ CATEGORIES = {
                 "label": "Question 11: Co-Occurrence of Missing Attributes per Record",
                 "summary": "Examine how often multiple geolocation and administrative attributes are missing simultaneously within individual crime reports.",
                 "tags": ["Null Patterns", "Schema Integrity", "Record Audit"],
-                "headline": "Enter headline for Question 11 tables here",
+                "headline": "Geolocational attributes (X Coordinate, Y Coordinate, Latitude, Longitude, and Location) tend to be missing together.",
                 "tables": ["q10_missing_attribute_distribution"],
                 "analysis": "Enter condensed analysis for Question 11 here"
             },
