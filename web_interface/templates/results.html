@@ -46,7 +46,7 @@
             {% for item in table_results %}
                 <div class="result-section">
                     <div class="result-section-header">
-                        <h3><i class="fas fa-table"></i> <code>{{ item.table_name }}</code></h3>
+                        <h3><i class="fas fa-table"></i> {{ item.display_name or item.table_name }}</h3>
                         {% if not item.error %}
                             <span class="row-count-badge">{{ item.rows|length }} rows</span>
                         {% endif %}
@@ -58,7 +58,7 @@
                         </div>
                     {% elif item.rows|length == 0 %}
                         <div class="empty-state-box">
-                            <p>Table <code>{{ item.table_name }}</code> exists in MySQL, but currently contains 0 rows.</p>
+                            <p>{{ item.display_name or item.table_name }} currently contains 0 rows.</p>
                         </div>
                     {% else %}
                         <!-- Interactive Chart.js Canvas -->
@@ -170,7 +170,7 @@
                         legend: { display: datasets.length > 1 },
                         title: {
                             display: true,
-                            text: item.table_name + (item.rows.length > 25 ? " (Top 25 Rows)" : ""),
+                            text: (item.display_name || item.table_name) + (item.rows.length > 25 ? " (Top 25 Rows)" : ""),
                             color: "#004d40",
                             font: { size: 14, weight: "600" }
                         }
