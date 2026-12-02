@@ -5,7 +5,7 @@ import mysql.connector
 from mysql.connector import Error
 from flask import Flask, render_template, abort
 from dotenv import load_dotenv
-from data_config import CATEGORIES
+from data_config import CATEGORIES, TABLE_DISPLAY_NAMES
 
 load_dotenv("web_interface.env")
 
@@ -93,6 +93,10 @@ def fetch_question_tables(table_names):
         if conn and conn.is_connected():
             conn.close()
 
+    for item in results:
+        item["display_name"] = TABLE_DISPLAY_NAMES.get(
+            item["table_name"], item["table_name"].replace("_", " ").title()
+        )
     return results
 
 
