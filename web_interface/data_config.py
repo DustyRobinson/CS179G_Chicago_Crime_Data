@@ -255,7 +255,7 @@ CATEGORIES = {
                 "summary": "Examine how often multiple geolocation and administrative attributes are missing simultaneously within individual crime reports.",
                 "tags": ["Null Patterns", "Schema Integrity", "Record Audit"],
                 "headline": "Geolocational attributes (X Coordinate, Y Coordinate, Latitude, Longitude, and Location) tend to be missing together.",
-                "tables": ["q10_missing_attribute_distribution"],
+                "tables": ["q11_missing_attribute_distribution"],
                 "analysis": [
                     "All-or-Nothing Spatial Omissions: Across all 718,796 incomplete records, geolocational attributes (X Coordinate, Y Coordinate, Latitude, Longitude, and Location) never drop independently. Whenever one spatial field is missing (100,839 records), all five are missing in equal proportions.",
                     "Multi-Attribute Clustering: Records missing 1 or 2 attributes (603,065 and 14,889 rows) almost exclusively lack Ward and Community Area codes, whereas missing geolocation fields first appear in records missing 5 or more attributes simultaneously (85,683 rows with 5 missing; 6,061 with 6; 9,094 with 7).",
