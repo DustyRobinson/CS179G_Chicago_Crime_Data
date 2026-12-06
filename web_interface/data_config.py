@@ -30,7 +30,7 @@ TABLE_DISPLAY_NAMES = {
     "q10_unknown_terminal_blocks": "Ward and Community Areas for Unknown and Terminal Blocks",
     "q10_blocks_with_xy": "Blocks with X and Y Coordinate Data",
     "q10_block_locations": "Block Addresses and Geographic Locations",
-    "q10_missing_attribute_distribution": "Records by Number of Missing Attributes",
+    "q11_missing_attribute_distribution": "Records by Number of Missing Attributes",
     "q12_missing_geo_by_crime": "Missing Geolocation Data by Crime Type",
     "q12_missing_geo_by_description": "Missing Geolocation Data by Crime Description",
 }
