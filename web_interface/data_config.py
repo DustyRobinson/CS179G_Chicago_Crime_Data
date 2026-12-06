@@ -1,4 +1,4 @@
-# Readable titles for the existing MySQL tables, used in headings and charts.
+# Page and chart titles keyed by the existing MySQL table names.
 TABLE_DISPLAY_NAMES = {
     "q1_seasonal_crime": "Seasonal Crime by Community Area",
     "q2_arrest_overall": "Arrest Rates by Crime Type",
@@ -15,8 +15,8 @@ TABLE_DISPLAY_NAMES = {
     "q6_monthly_transition": "Monthly Crime and Arrest Trends",
     "q7_homicides_by_area": "Homicides by Community Area",
     "q7_homicides_by_year": "Homicides by Year",
-    "q7_top_10_communities_2001_2013": "Top 10 Communities 2001-2013",
-    "q7_original_top_10_homicides_2014_2026": "Homicides in the Original Top 10 Communities 2014-2026",
+    "q7_top_10_communities_2001_2013": "Top 10 Community Areas for Homicides, 2001–2013",
+    "q7_original_top_10_homicides_2014_2026": "Homicides in the Original Top 10 Community Areas, 2014–2026",
     "q8_locations": "Transit Incidents by Location Description",
     "q8_group_counts": "Incidents by Location Group",
     "q8_top10_overall": "Top 10 Crime Types Across All Location Groups",
